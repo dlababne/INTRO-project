@@ -67,6 +67,9 @@ df["message"] = df["message"].str.replace(
 
 print(df["message"].head())
 
+df = df[df["message"] != ""]
+df = df.drop_duplicates(subset=["message"]).reset_index(drop=True)
+
 
 print("\n========== STEP 8: FINAL DATA VALIDATION ==========")
 
