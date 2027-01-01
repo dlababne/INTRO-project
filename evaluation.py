@@ -8,7 +8,7 @@ from sklearn.model_selection import train_test_split
 from google.colab import drive
 drive.mount('/content/drive')
 
-df=pd.read_csv('spam.csv')
+df = pd.read_csv('data/SMS_Spam_Collection (1).csv')
 
 df.head()
 
