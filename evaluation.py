@@ -1,11 +1,6 @@
 # -*- coding: utf-8 -*-
 #evaluation
 import pandas as pd
-import numpy as np
-
-
-from sklearn.model_selection import train_test_split
-
 
 from sklearn.metrics import (
     accuracy_score,
@@ -15,11 +10,13 @@ from sklearn.metrics import (
 
 )
 
+result=[]
+
 def evaluate_model(y_test, y_pred, modelname):
   accuracy = accuracy_score(y_test, y_pred)
-  precision = precision_score(y_test, y_pred,pos_label="spam")
-  recall = recall_score(y_test, y_pred,pos_label="spam")
-  f1 = f1_score(y_test, y_pred,pos_label="spam")
+  precision = precision_score(y_test, y_pred,pos_label="spam",zero_division=0)
+  recall = recall_score(y_test, y_pred,pos_label="spam",zero_division=0)
+  f1 = f1_score(y_test, y_pred,pos_label="spam",zero_division=0)
 
 
   print("Model : ", modelname)
@@ -27,6 +24,15 @@ def evaluate_model(y_test, y_pred, modelname):
   print("Precision : ", precision)
   print("Recall : ", recall)
   print("F1 Score : ", f1)
+
+  result.append({
+    "Model":modelname,
+    "Accuracy":accuracy,
+    "Precision":precision,
+    "Recall":recall,
+    "F1 Score":f1,
+    })
+
 
 #Naive bayes
 y_pred_nb = nb_model.predict(X_test_tfidf)
@@ -38,18 +44,11 @@ evaluate_model(y_test, y_pred_lr, "Logistic Regression")
 y_pred_svm = svm_model.predict(X_test_tfidf)
 evaluate_model(y_test, y_pred_svm, "SVM")
 
-result=[]
 
-result.append({
-    "Model":model_name,
-    "Accuracy":accuracy,
-    "Precision":precision,
-    "Recall":recall,
-    "F1 Score":f1,
-})
-#
+result_df = pd.Dataframe(result)
+print("\nModel Comparison: ")
+print(result_df)
 
-result_df=pd.DataFrame(result)
-result_df
+
 print("\nModel evaluation completed successfully!")
 print("All models have been evaluated and compared.")
