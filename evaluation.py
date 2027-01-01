@@ -75,6 +75,11 @@ result_df = pd.DataFrame(result)
 print("\nModel Comparison: ")
 print(result_df)
 
+best_model = result_df.loc[result_df["F1 Score"].idxmax()]
+
+print("\nBest Performing Algorithm:")
+print("Model:", best_model["Model"])
+print("F1 Score:", best_model["F1 Score"])
 
 print("\nModel evaluation completed successfully!")
 print("All models have been evaluated and compared.")
