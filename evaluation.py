@@ -3,14 +3,9 @@
 import pandas as pd
 import numpy as np
 
+
 from sklearn.model_selection import train_test_split
 
-from google.colab import drive
-drive.mount('/content/drive')
-
-df = pd.read_csv('data/SMS_Spam_Collection (1).csv')
-
-df.head()
 
 from sklearn.metrics import (
     accuracy_score,
